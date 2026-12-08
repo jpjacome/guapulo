@@ -2,9 +2,9 @@
   "site_url": "https://guapuliza.netlify.app",
   "event": {
     "name": "Parrillazo Guapulense",
-    "subtitle": "",
-    "date": "2026-09-25",
-    "time": "18:00",
+    "subtitle": "JP's Bday Stravaganza",
+    "date": "2026-12-12",
+    "time": "17:00",
     "timezone_offset": "-05:00",
     "location": "Guápulo, Quito",
     "hosts": "JP",
@@ -16,7 +16,7 @@
     "image": "assets/imgs/07b0ad4e-613f-4330-a492-231cea11bcef.png"
   },
   "appearance": {
-    "accent_color": "#6B0A22"
+    "accent_color": "#AE1E42"
   },
   "notion": {
     "database_id": "3c79fee529928074a4f1d2c3d4ede1c2"
