@@ -11,7 +11,7 @@
     "countdown_enabled": true
   },
   "hero": {
-    "type": "video",
+    "type": "image",
     "video": "assets/3.webm",
     "image": "assets/imgs/07b0ad4e-613f-4330-a492-231cea11bcef.png"
   },
