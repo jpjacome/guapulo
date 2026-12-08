@@ -11,8 +11,8 @@
     "countdown_enabled": true
   },
   "hero": {
-    "type": "image",
-    "video": "assets/3.webm",
+    "type": "video",
+    "video": "assets/robot-party.mp4",
     "image": "assets/imgs/07b0ad4e-613f-4330-a492-231cea11bcef.png"
   },
   "appearance": {
