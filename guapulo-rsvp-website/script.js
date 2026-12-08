@@ -10,7 +10,9 @@
     // than a separate script file, so there's nothing else to fetch/cache.
     const countdownContainer = document.querySelector('.countdown-container');
     const CONFIG = {
-    eventDate: (countdownContainer && countdownContainer.dataset.eventDatetime) || '2026-04-25T17:00:00-05:00',
+    // No hardcoded fallback: a stale fallback date is exactly what made old
+    // cached copies of this file announce "el evento ha comenzado".
+    eventDate: (countdownContainer && countdownContainer.dataset.eventDatetime) || null,
     timeZone: 'America/Bogota',
         animationDuration: 300,
         countdownInterval: 1000,
@@ -258,7 +260,16 @@
             console.warn('Countdown elements not found');
             return;
         }
-        
+
+        // Missing/invalid date: hide the countdown rather than wrongly
+        // claiming the event has already started.
+        if (!CONFIG.eventDate || isNaN(new Date(CONFIG.eventDate).getTime())) {
+            console.warn('Countdown: no valid event date on the page');
+            const container = document.querySelector('.countdown-container');
+            if (container) container.style.display = 'none';
+            return;
+        }
+
         updateCountdown();
         // store interval id so it can be cleared when event starts
         state.countdownTimerId = setInterval(updateCountdown, CONFIG.countdownInterval);

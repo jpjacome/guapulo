@@ -40,9 +40,22 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Cache-busting: append ?v=<content hash> to local asset URLs. Browsers that
+// visited while the old stray netlify.toml was live still hold script.js /
+// style.css / media under `max-age=31536000, immutable` — they will NEVER
+// re-request those URLs. A new URL is the only way past that cache, and a
+// content hash means the URL changes exactly when the file does.
+function versioned(relPath) {
+  if (!relPath) return relPath;
+  const filePath = path.join(ROOT, relPath);
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return relPath;
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex').slice(0, 10);
+  return `${relPath}?v=${hash}`;
+}
+
 const eventName = config.event.name;
-const heroImage = config.hero.image;   // e.g. "assets/imgs/bg7.png"
-const heroVideo = config.hero.video;   // e.g. "assets/vid7.mp4"
+const heroImage = versioned(config.hero.image);   // e.g. "assets/imgs/bg7.png?v=…"
+const heroVideo = versioned(config.hero.video || ''); // e.g. "assets/vid7.mp4?v=…"
 const siteUrl = (config.site_url || '').replace(/\/+$/, '');
 
 // Hero media block: video with poster + tap-to-play overlay, or a plain image
@@ -73,7 +86,9 @@ const values = {
   DISPLAY_TIME: escapeHtml(derived.displayTime),
   ISO_DATETIME: derived.isoDateTime,
   SUBTITLE_HTML: subtitleHtml,
-  HERO_MEDIA_HTML: heroMediaHtml
+  HERO_MEDIA_HTML: heroMediaHtml,
+  SCRIPT_URL: versioned('script.js'),
+  STYLE_URL: versioned('style.css')
 };
 
 // ---------------------------------------------------------------------------

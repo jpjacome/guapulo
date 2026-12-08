@@ -23,12 +23,32 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    Cache-Control = "public, max-age=600, must-revalidate"
+# No Cache-Control on /* on purpose: overlapping rules that set the same
+# header get merged/ambiguous on Netlify. Unlisted paths get Netlify's
+# default (public, max-age=0, must-revalidate). script.js / style.css / hero
+# media are cache-busted with ?v=<content hash> by build.js.
+
+# Pages carry the event date baked in — always revalidate (cheap 304 via ETag)
+# so a changed date shows up immediately instead of after a cache window.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 [[headers]]
-  for = "*.html"
+  for = "/index.html"
   [headers.values]
-    Cache-Control = "public, max-age=600, must-revalidate"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/success.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/thank-you.html"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 # The admin dashboard and deploy-status file must never be cached
 [[headers]]

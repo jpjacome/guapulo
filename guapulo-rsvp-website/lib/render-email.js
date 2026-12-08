@@ -66,7 +66,12 @@ function renderInvite(config, guest, overrides = {}) {
 
   // Personalized link: carries a signed token so the homepage can prefill
   // this guest's known name/email/phone and skip straight to plus-one + message.
-  const rsvpUrl = guest.email ? `${siteUrl}/?g=${createGuestToken(guest.email)}` : siteUrl;
+  // `e` = event date: makes each event's link a brand-new URL, so a guest's
+  // browser can never reuse a page it cached for a previous event. The page
+  // ignores this param; it only changes the cache key.
+  const eventKey = String(config.event.date || '').replace(/-/g, '');
+  const params = guest.email ? `?g=${createGuestToken(guest.email)}&e=${eventKey}` : `?e=${eventKey}`;
+  const rsvpUrl = `${siteUrl}/${params}`;
 
   const values = {
     SUBJECT: escapeHtml(subject),
